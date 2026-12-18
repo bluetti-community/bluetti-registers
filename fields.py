@@ -292,6 +292,12 @@ DEVICE_FIELD_OVERRIDES: dict[tuple[str, str, str], dict[str, Any]] = {
     ("m", "AC200L", "b_c_total"): {"scale": 0.1},
     ("m", "AC200L", "b_soc_low"): {"writeable": False},
     ("m", "AC200L", "b_soc_high"): {"writeable": False},
+    # g_1_i_v (50236), AC240's single-phase grid voltage, read on an AC200PL
+    # (IoT 9041.17, #48): whole volts, scale 1 as on AC240. Over 2 hours it
+    # tracked a separate voltmeter on the same line (31 readings, which that
+    # meter reports only every 2-4 min): 0-6 V lower, median 3 V, with the
+    # unit charging at up to 2 kW.
+    ("m", "AC200L", "g_1_i_v"): {"scale": 1},
     # EP500P (BLUETTI EP500Pro - the profile carries the device's own type
     # string, as AC200L does): read on two real units by @TobiGitHubi and
     # @BOPOHOP (#35) with the AC500 profile, IoT 9041.17, ARM 4039.07 / DSP
