@@ -330,6 +330,7 @@ DEVICE_FIELD_OVERRIDES: dict[tuple[str, str, str], dict[str, Any]] = {
     ("m", "EP500P", "d_inverter_total"): {"content": "int16", "length": 1},
     ("m", "EP500P", "b_soc_low"): {"writeable": False},
     ("m", "EP500P", "b_soc_high"): {"writeable": False},
+    ("m", "EP500P", "g_i_c_total_max"): {"writeable": False},
 
     # FP (BLUETTI FridgePower - the profile carries the device's own type
     # string at 50200, as AC200L and EP500P do; the cloud calls the model
@@ -698,6 +699,16 @@ def create_special_fields(n: str, field: dict[str, Any], com: str, device: str):
             field["scale"] = 0.1
             field["state_class"] = "measurement"
             field["device_class"] = "current"
+        case "g_i_c_total_max":
+            field["content"] = "int"
+            field["unit"] = "A"
+            field["scale"] = 1
+            field["device_class"] = "current"
+            field["num_min"] = 1
+            field["num_max"] = 16
+            # Grig input current max = 16A in 220/230/240V version of EP500Pro
+            field["writeable"] = True
+            field["category"] = "config"
         case "d_inverter_1_p" | "d_inverter_2_p" | "d_inverter_3_p":
             # Signed ("int"), contradicting the official Cassandra register
             # list's own "uint" for these specific fields (50256/50260/

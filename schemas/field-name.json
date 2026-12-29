@@ -1162,6 +1162,11 @@
             "type": "string",
             "const": "pv_i_p_total",
             "title": "Total PV power input"
+        },
+        {
+            "type": "string",
+            "const": "g_i_c_total_max",
+            "title": "Maximum input current from grid"
         }
     ]
 }
